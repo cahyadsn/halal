@@ -28,6 +28,12 @@ halal/
 ├── inc/
 │   ├── config.php                # Environment variables and application config
 │   └── process.php               # Database queries and response processing logic
+├── tests/
+│   ├── php/
+│   │   └── runner.php            # Native PHP Unit Test Suite & Assertion Library
+│   ├── js/
+│   │   └── runner.html           # Visual JS Unit Test Runner (Mock Sandbox + UI)
+│   └── README.md                 # Testing guide & instructions
 ├── .env                          # Environment variables configuration (ignored by Git)
 ├── .gitignore                    # Git ignore file
 ├── index.php                     # Application entry point
@@ -74,13 +80,36 @@ halal/
    ```
    Open `http://localhost:8000` in your web browser.
 
+## Testing
+
+The application features self-contained test suites built using native PHP and native JavaScript (requiring no external packages like PHPUnit or Jest).
+
+### Running PHP Tests (Backend)
+Run the native PHP test suite in the terminal to verify configurations, query generation structure, and database schema structures:
+```bash
+php tests/php/runner.php
+```
+
+### Running JavaScript Tests (Frontend)
+Open the visual test runner inside any browser to test UI interactions, zebra striping, status-based coloring, and custom tooltips:
+```text
+tests/js/runner.html
+```
+
 ## Technologies Used
 
 - **Backend**: Native PHP (with `.env` configuration integration)
 - **Frontend**: HTML5, Vanilla CSS (CSS transitions & custom tooltips), Vanilla JavaScript (No jQuery or external dependencies)
 - **Database**: MySQL
+- **Testing**: Lightweight native PHP & JavaScript custom test frameworks
 
 ## Changelog
+
+### [2.1.0] - 2026-08-10
+- **Native Unit Testing Suite**:
+  - Implemented `tests/php/runner.php` for CLI-based configuration, query builder, and database table assertions.
+  - Implemented `tests/js/runner.html` featuring a custom, gorgeous visual browser-based testing dashboard and mock DOM sandbox.
+  - Added documentation and testing guides in `tests/README.md`.
 
 ### [2.0.1] - 2026-07-31
 - **Dependency Removal**: Completely removed jQuery and ClueTip library dependencies.
